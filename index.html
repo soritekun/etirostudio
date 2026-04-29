@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETIRO Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --fg: #f0ece4;
+      --accent: #c8a96e;
+      --muted: #6b6560;
+      --border: rgba(200,169,110,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.4;
+    }
+
+    header {
+      padding: 48px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      margin-left: 32px;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* hero */
+    .hero {
+      padding: 120px 64px 100px;
+      max-width: 900px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* divider */
+    .divider {
+      width: 64px;
+      height: 1px;
+      background: var(--accent);
+      margin: 80px 64px;
+      opacity: 0.5;
+    }
+
+    /* info section */
+    .info {
+      padding: 0 64px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+
+    .info-block h2 {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .info-block p, .info-block a {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .info-block a {
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .info-block a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* works */
+    .works {
+      padding: 0 64px 100px;
+      animation: fadeUp 1s ease 0.5s both;
+    }
+
+    .works-header {
+      margin-bottom: 48px;
+    }
+
+    .works-header h2 {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .works-header p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--fg);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .app-card {
+      border: 1px solid var(--border);
+      padding: 32px;
+      position: relative;
+      transition: border-color 0.3s, background 0.3s;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .app-card:hover {
+      border-color: var(--accent);
+      background: rgba(200,169,110,0.04);
+    }
+
+    .app-card .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--border);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .app-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: var(--fg);
+    }
+
+    .app-card p {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .app-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .app-card:hover .badge {
+      border-color: rgba(200,169,110,0.4);
+      color: var(--accent);
+    }
+
+    .badge.dummy {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+      header { padding: 32px 28px; }
+      nav { display: none; }
+      .hero { padding: 80px 28px 60px; }
+      .divider { margin: 48px 28px; }
+      .info { padding: 0 28px 60px; grid-template-columns: 1fr; gap: 40px; }
+      .works { padding: 0 28px 60px; }
+      footer { padding: 32px 28px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#">ETIRO <span>Studio</span></a>
+    <nav>
+      <a href="#works">作品集</a>
+      <a href="#about">事業内容</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="about">
+    <p class="hero-eyebrow">Mobile App Development</p>
+    <h1><em>謎のアプリ</em>で、<br>日常を豊かに。</h1>
+    <p>ETIRO Studioは、モバイルアプリの開発・提供を行います。</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="info" id="contact">
+    <div class="info-block">
+      <h2>所在地</h2>
+      <p>
+        〒603-8225<br>
+        京都府京都市北区<br>
+        紫野北花ノ坊町57
+      </p>
+    </div>
+    <div class="info-block">
+      <h2>お問い合わせ</h2>
+      <p>
+        <a href="mailto:koshiro0306kosayu@gmail.com">koshiro0306kosayu@gmail.com</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="works" id="works">
+    <div class="works-header">
+      <h2>Works</h2>
+      <p>つくったもの</p>
+    </div>
+    <div class="works-grid">
+      <!-- アプリができたらここにカードを追加してください -->
+      <a class="app-card" href="#" onclick="return false;">
+        <div class="app-icon">📱</div>
+        <h3>App Name</h3>
+        <p>アプリの説明が入ります。どんな課題を解決するか、一言で。</p>
+        <div class="app-badges">
+          <span class="badge dummy">Google Play</span>
+          <span class="badge dummy">App Store</span>
+        </div>
+      </a>
+      <!-- コピーしてアプリを追加:
+      <a class="app-card" href="https://play.google.com/..." target="_blank" rel="noopener">
+        <div class="app-icon">🎯</div>
+        <h3>アプリ名</h3>
+        <p>説明文</p>
+        <div class="app-badges">
+          <span class="badge">Google Play</span>
+        </div>
+      </a>
+      -->
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 ETIRO Studio. All rights reserved.</p>
+    <p>京都府京都市北区</p>
+  </footer>
+
+</body>
+</html>
